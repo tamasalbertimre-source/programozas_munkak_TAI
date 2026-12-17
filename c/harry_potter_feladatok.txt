@@ -1,0 +1,146 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int bemenet(int min, int max) {
+    int be;
+    do {
+        printf(" (%d-%d)", min, max);
+        scanf("%d", &be);
+    } while (be < min || be > max);
+    return be;
+}
+
+void feladat1() {
+    int kicsi;
+    int kozepes;
+    int nagy;
+    int prof;
+
+    printf("Adja meg hany 1-3. evfolyamig jaro diak fog reszt venni a lakoman!");
+    kicsi = bemenet(1, 20);
+
+    printf("Adja meg hany 4-5. evfolyamig jaro diak fog reszt venni a lakoman!");
+    kozepes = bemenet(1, 20);
+
+    printf("Adja meg hany 6-7. evfolyamig jaro diak fog reszt venni a lakoman!");
+    nagy = bemenet(1, 20);
+
+    printf("Adja meg hany professzor fog reszt venni a lakoman!");
+    prof = bemenet(1, 20);
+
+    int ossz_diak = kicsi + kozepes + nagy;
+
+    double leves = (kicsi * 300) + (kozepes * 350) + (nagy * 400);
+    double atlag_leves = leves / ossz_diak;
+    leves = (leves + (atlag_leves * prof)) / 1000.0;
+
+    double foetel = (kicsi * 300) + (kozepes * 400) + (nagy * 500);
+    double atlag_foetel = foetel / ossz_diak;
+    foetel = (foetel + (atlag_foetel * prof)) / 1000.0;
+
+    double desszert = (kicsi * 100) + (kozepes * 150) + (nagy * 200);
+    double atlag_desszert = desszert / ossz_diak;
+    desszert = (desszert + (atlag_desszert * prof)) / 1000.0;
+
+    printf("\nLevesbol: %.2lf kg-ra lesz szukseg\n", leves);
+    printf("Foetelbol: %.2lf kg-ra lesz szukseg\n", foetel);
+    printf("Desszertbol: %.2lf kg-ra lesz szukseg\n", desszert);
+}
+
+void feladat2() {
+    int tortenes;
+    int tortenes2;
+    int tortenes3;
+    int vege = 0;
+    int cikesz = 0;
+    int csapat1 = 0;
+    int csapat2 = 0;
+    while (vege == 0) {
+        printf("\npont szerzes(1),cikesz kapas(2)\n");
+        tortenes = bemenet(0,3);
+        switch (tortenes) {
+            case 1:
+                printf("melyik csapat szerzett golt? (griff 1), (mard2)\n");
+                tortenes2 = bemenet(0,3);
+                switch (tortenes2) {
+                    case 1:
+                        csapat1 += 10;
+                        printf("griff. pontok: %d\n", csapat1);
+                        printf("mardek. pontok: %d\n", csapat2);
+                        break;
+                    case 2:
+                        csapat2 += 10;
+                        printf("griff. pontok: %d\n", csapat1);
+                        printf("mardek. pontok: %d\n", csapat2);
+                        break;
+                }
+                break;
+
+            case 2:
+                printf("melyik csapat kapta el a cikeszt? (griff 1), (mard 2)\n");
+                scanf("%d", &tortenes3);
+                switch (tortenes3) {
+                    case 1:
+                        cikesz = 1;
+                        csapat1 += 150;
+                        printf("A Griffendel nyert!\n");
+                        printf("griff. pontok: %d\n", csapat1);
+                        printf("mardek. pontok: %d\n", csapat2);
+                        vege = 1;
+                        break;
+                    case 2:
+                        cikesz = 1;
+                        csapat2 += 150;
+                        printf("A Mardekar nyert!\n");
+                        printf("griff. pontok: %d\n", csapat1);
+                        printf("mardek. pontok: %d\n", csapat2);
+                        vege = 1;
+                        break;
+                }
+                break;
+        }
+        if (csapat1 - csapat2 >= 160) {
+            vege = 1;
+            printf("A Griffendel nyert!\n");
+            printf("griff. pontok: %d\n", csapat1);
+            printf("mardek. pontok: %d\n", csapat2);
+        }
+        else if (csapat2 - csapat1 >= 160) {
+            vege = 1;
+            printf("A Mardekar nyert!\n");
+            printf("griff. pontok: %d\n", csapat1);
+            printf("mardek. pontok: %d\n", csapat2);
+        }
+    }
+}
+
+void feladat3() {
+    int osszeg = 0;
+    int legtobb = 0;
+    int diakok;
+
+    for (int i = 1; i <= 10; i++) {
+        printf("\n%d. nap Hany diakot latott? ", i);
+        scanf("%d", &diakok);
+        osszeg += diakok;
+        if (diakok > legtobb) {
+            legtobb = diakok;
+        }
+        if (legtobb > 10 || osszeg < 40) {
+            printf("Tart monologot\n");
+        }
+        else {
+            printf("Nem tart monologot\n");
+        }
+    }
+
+    printf("\n\nOsszesen latott diakok: %d\n", osszeg);
+    printf("\nLegtobb diak egy napon: %d\n", legtobb);
+}
+
+int main() {
+    feladat1();
+    feladat2();
+    feladat3();
+    return 0;
+}

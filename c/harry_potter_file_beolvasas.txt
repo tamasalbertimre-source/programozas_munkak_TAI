@@ -1,0 +1,137 @@
+#include <stdio.h>
+#include <time.h>
+#include <stdlib.h>
+int feladat1() {
+    FILE *foztek = fopen("foztek.txt", "r");
+    if (foztek == NULL) {
+        perror("A filet nem sikerult megnyitni!");
+        return 1;
+    }
+    int darab = 0;
+    double temp[100];
+    while (fscanf(foztek, "%lf", &temp) == 1) {
+        darab++;
+    }
+    printf("darab = %d\n", darab);
+    rewind(foztek);
+    double adatok[darab];
+    for (int i = 0; i < darab; i++) {
+        fscanf(foztek, "%lf", &adatok[i]);
+        printf("adatok %lf\n", adatok[i]);
+    }
+    fclose(foztek);
+
+    int kicsi =adatok[0];
+    int nagy = adatok[0];
+    double osszeg = 0;
+    for (int k = 0; k < darab; k++) {
+        osszeg = osszeg + adatok[k];
+        if (kicsi > adatok[k]) {
+            kicsi = adatok[k];
+        }
+        if (nagy < adatok[k]) {
+            nagy = adatok[k];
+        }
+    }
+    double atlag = osszeg / darab;
+    printf("osszeg = %lf\n", osszeg);
+    printf("nagy = %d\n", nagy);
+    printf("kicsi = %d\n", kicsi);
+    printf("atlag = %.3lf\n", atlag);
+
+    int lanyha = 0;
+    int megfelelo = 0;
+    int tulfott = 0;
+    for (int v = 0; v < darab; v++) {
+        if (adatok[v] < 60) {
+            lanyha++;
+        }
+        else if (adatok[v] <100) {
+            megfelelo++;
+        }
+        else {
+            tulfott++;
+        }
+    }
+    printf("lanyha = %d\n", lanyha);
+    printf("megfelelo = %d\n", megfelelo);
+    printf("tulfott = %d\n", tulfott);
+    return darab;
+}
+typedef struct {
+    char nev[100];
+    char haz[100];
+    int evfolyam;
+    int pontok;
+}Jelolt;
+
+int feladat2() {
+    FILE *valogato = fopen("valogato.txt", "r");
+    if (valogato == NULL) {
+        perror("A filet nem sikerult megnyitni!");
+        return 1;
+    }
+    int db = 0;
+    char alap[100];
+    while (fgets(alap, sizeof(alap), valogato) != NULL) {
+        db++;
+    }
+    printf("db = %d\n", db);
+    rewind(valogato);
+    Jelolt jatekos[db];
+    for (int h = 0; h < db; h++) {
+        fscanf(valogato, "%s %s %d %d", jatekos[h].nev, jatekos[h].haz, &jatekos[h].evfolyam, &jatekos[h].pontok);
+        printf("jatekos neve = %s\t", jatekos[h].nev);
+        printf("haz = %s\t", jatekos[h].haz);
+        printf("evfolyam = %d\t",jatekos[h].evfolyam);
+        printf("pontok = %d\n",jatekos[h].pontok);
+    }
+    fclose(valogato);
+
+    FILE *kimenet = fopen("valogatoeredmenyek.txt", "w");
+    for (int q = 0; q < db; q++) {
+        if (q<db) {
+            printf("jatekos neve = %s\t", jatekos[q].nev);
+            printf("haz = %s\t", jatekos[q].haz);
+            printf("evfolyam = %d\t",jatekos[q].evfolyam);
+            printf("pontok = %d\n",jatekos[q].pontok);
+
+            int dontes;
+            printf("Adja meg, hogy random general pontot(1), megbeszelik(2), vagy mardekaros!(3)\n");
+            scanf("%d", &dontes);
+                if (dontes == 1) {
+                    srand(time(NULL));
+                    int random = rand() % 11;
+                    jatekos[q].pontok = random;
+                }
+                else if (dontes == 2) {
+                    int bizottsag;
+                    printf("A bizottsag pontbeli dontese: ");
+                    scanf("%d", &bizottsag);
+                    jatekos[q].pontok = bizottsag;
+                }
+                else if (dontes == 3) {
+                    srand(time(NULL));
+                    int random = rand() % 11;
+                    jatekos[q].pontok = random;
+                }
+                else{
+                    printf("A megadott szam hibas\n");
+                    return 1;
+            }
+        }
+        fprintf(kimenet,"%s\t",jatekos[q].nev);
+        fprintf(kimenet,"%s\t",jatekos[q].haz);
+        fprintf(kimenet,"%d\t",jatekos[q].evfolyam);
+        fprintf(kimenet, "%d\n", jatekos[q].pontok);
+    }
+    fclose(kimenet);
+    return 0;
+    }
+
+
+int main() {
+    feladat1();
+    feladat2();
+    return 0;
+}

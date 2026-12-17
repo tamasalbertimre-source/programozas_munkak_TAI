@@ -1,0 +1,119 @@
+#include <stdio.h>
+
+#include <stdlib.h>
+
+#include <time.h>
+
+#include <windows.h>
+
+int random() {
+
+int szam1 = 0;
+
+int szam2 = 0;
+
+int szam3 = 0;
+
+int penz = 100;
+
+int vege = 0;
+
+int felrak;
+
+do {
+
+if (penz == 0) {
+
+printf("A penze elfogyott.");
+
+return 1;
+
+}
+
+printf("Mennyi penzt szeretne fel rakni? (%d)\n", penz);
+
+scanf("%d", &felrak);
+
+if (penz < felrak || felrak < 1) {
+
+printf("Nem megfelelo a megadott osszeg!\n");
+
+
+
+do {
+
+printf("Mennyi penzt szeretne fel rakni? (%d)\n", penz);
+
+scanf("%d", &felrak);
+
+} while (penz < felrak || felrak < 1);
+
+}
+
+penz = penz - felrak;
+
+
+
+srand(time(NULL));
+
+int valoszinu1 = (rand() % 11);
+
+szam1 = valoszinu1;
+
+Sleep(500);
+
+int valoszinu2 = (rand() % 11);
+
+Sleep(500);
+
+szam2 = valoszinu2;
+
+int valoszinu3 = (rand() % 11);
+
+szam3 = valoszinu3;
+
+printf("Az elso szam: %d\n", szam1);
+
+printf("A masodik szam: %d\n", szam2);
+
+printf("A harmadik szam: %d\n", szam3);
+
+if (szam1 == szam2 && szam1 == szam3 && szam2 == szam3) {
+
+felrak = felrak * 3;
+
+printf("HARMAS KOMBINACIO!! A szorzo 3!!");
+
+}
+
+else if (szam1 == szam2 || szam1 == szam3 || szam2 == szam3) {
+
+felrak = felrak * 2;
+
+printf("kettos kombinacio!! A szorzo 2!!\n");
+
+}
+
+else {
+
+printf("A penzt elbukta\n");
+
+felrak = 0;
+
+}
+
+penz = felrak + penz;
+
+printf("Az uj osszeg %d\n", penz);
+
+} while (vege == 0);
+
+}
+
+int main() {
+
+random();
+
+return 0;
+
+}
