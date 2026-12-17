@@ -56,6 +56,3 @@ for w in autok:
 for e in stat:
     print(f'{e} {stat[e]["aktualis_km"]-stat[e]["kezdo_km"]}')
 
-print("6. feladat")
-legtobb = 0
-
